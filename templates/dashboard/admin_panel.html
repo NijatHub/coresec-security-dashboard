@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
+  <div>
+    <h1 class="text-3xl md:text-4xl font-black tracking-tight">
+      Admin Analytics
+    </h1>
+    <p class="text-white/50 text-sm mt-1">Monitor user activity and system alerts</p>
+
+  </div>
+</div>
+
+<!-- KPI CARDS -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+
+  <div class="bg-surface-dark/60 rounded-xl p-5 border border-surface-border">
+    <p class="text-xs uppercase text-text-secondary">Total Users</p>
+    <h3 class="text-3xl font-bold mt-2">{{ total_users }}</h3>
+  </div>
+
+  <div class="bg-surface-dark/60 rounded-xl p-5 border border-surface-border">
+    <p class="text-xs uppercase text-text-secondary">Registered Devices</p>
+    <h3 class="text-3xl font-bold mt-2">{{ total_devices }}</h3>
+  </div>
+
+  <div class="bg-surface-dark/60 rounded-xl p-5 border border-surface-border">
+    <p class="text-xs uppercase text-text-secondary">Login Attempts</p>
+    <h3 class="text-3xl font-bold mt-2">{{ total_logins }}</h3>
+  </div>
+
+  <div class="bg-surface-dark/60 rounded-xl p-5 border border-surface-border">
+    <p class="text-xs uppercase text-text-secondary">Active Alerts</p>
+    <h3 class="text-3xl font-bold mt-2 text-red-400">{{ active_alerts }}</h3>
+  </div>
+
+</div>
+
+<!-- FILTER BAR -->
+<form method="GET"
+      class="flex flex-wrap gap-3 items-center
+             bg-surface-dark/50 border border-surface-border
+             rounded-xl p-4 mb-8">
+
+  <!-- SEARCH -->
+  <div class="relative w-full max-w-md">
+    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2
+                 text-text-secondary text-[18px]">
+      search
+    </span>
+
+    <input
+      type="text"
+      name="q"
+      value="{{ request.GET.q }}"
+      placeholder="Search user, IP, browser, OS…"
+      class="w-full pl-10 pr-4 h-11 rounded-xl
+             bg-surface-dark border border-surface-border
+             text-sm placeholder:text-text-secondary
+             focus:outline-none focus:ring-2 focus:ring-primary/40"
+    />
+  </div>
+
+  <!-- STATUS -->
+  <select name="status"
+          class="bg-background-dark border border-surface-border
+                 rounded-lg px-3 py-2 text-sm">
+    <option value="all">Status: Any</option>
+    <option value="success">Success</option>
+    <option value="failed">Failed</option>
+  </select>
+
+  <!-- DAYS -->
+  <input type="number"
+         name="days"
+         value="{{ request.GET.days }}"
+         placeholder="Last days"
+         class="w-28 bg-background-dark border border-surface-border
+                rounded-lg px-3 py-2 text-sm">
+
+  <!-- SUBMIT -->
+  <button
+    class="h-11 px-5 rounded-xl bg-primary text-[#131811]
+           text-sm font-bold hover:bg-green-400 transition">
+    Search
+  </button>
+
+</form>
+
+<!-- FILTERED RESULTS -->
+{% if filters_applied %}
+<div class="bg-surface-dark/50 border border-surface-border rounded-xl overflow-hidden">
+
+  <table class="w-full text-sm">
+    <thead class="bg-surface-dark">
+      <tr class="text-text-secondary text-xs uppercase">
+        <th class="p-4 text-left">User</th>
+        <th class="p-4 text-left">IP</th>
+        <th class="p-4 text-left">Browser</th>
+        <th class="p-4 text-left">OS</th>
+        <th class="p-4 text-left">Status</th>
+        <th class="p-4 text-right">Time</th>
+      </tr>
+    </thead>
+
+    <tbody class="divide-y divide-surface-border">
+      {% for e in events %}
+      <tr class="hover:bg-surface-dark transition">
+        <td class="p-4">{{ e.user.username }}</td>
+        <td class="p-4 font-mono text-xs">{{ e.ip_address }}</td>
+        <td class="p-4">
+          {{ e.user.fingerprint_set.last.browser|default:"Unknown" }}
+        </td>
+
+        <td class="p-4">
+          {{ e.user.fingerprint_set.last.os|default:"Unknown" }}
+        </td>
+        <td class="p-4">
+          {% if e.was_successful %}
+            <span class="text-green-400 font-bold">Success</span>
+          {% else %}
+            <span class="text-red-400 font-bold">Failed</span>
+          {% endif %}
+        </td>
+        <td class="p-4 text-right text-xs text-text-secondary">
+          {{ e.timestamp }}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+</div>
+{% endif %}
+
+{% endblock %}

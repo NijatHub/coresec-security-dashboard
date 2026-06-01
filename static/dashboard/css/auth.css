@@ -1,0 +1,206 @@
+/* -------------------------------------------------- */
+/* AUTH PAGE                                           */
+/* -------------------------------------------------- */
+
+/* Center page layout */
+.auth-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Login card */
+.auth-container {
+    width: 380px;
+    background: #FFFFFF;
+    padding: 34px;
+    border-radius: 14px;
+
+    border: 1px solid #D9DDE2;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Title */
+.auth-title {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #111418;
+}
+
+/* Labels */
+.auth-label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #111418;
+    display: block;
+}
+
+/* Input fields */
+.auth-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C8CCD3;
+    background: #F8F9FA;
+    border-radius: 10px;
+    outline: none;
+    color: #111418;
+
+    transition: all 0.2s ease;
+}
+
+.auth-input:focus {
+    border-color: #7B8BA5;
+    background: #FFFFFF;
+    box-shadow: 0 0 0 2px rgba(123, 139, 165, 0.25);
+}
+
+/* Submit button */
+.auth-button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 16px;
+
+    background: #0F0A30FF;
+    color: #FFFFFF;
+    font-weight: 600;
+
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.auth-button:hover {
+    background: #4F46E5;
+}
+
+/* Register text */
+.auth-small-text {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 14px;
+    color: #5C6166;
+}
+
+.auth-link {
+    color: #111418;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-link:hover {
+    text-decoration: underline;
+}
+
+/* Error alert */
+.alert {
+    border: 1px solid #D90032;
+    background: #FFF5F7;
+    color: #D90032;
+    padding: 10px 14px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* -------------------------------------------------- */
+/* RESPONSIVE DESIGN (iPhone friendly)                */
+/* -------------------------------------------------- */
+
+/* For screens below 768px (most phones) */
+@media (max-width: 768px) {
+
+    .auth-wrapper {
+        padding: 0;
+        height: auto;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        margin-top: 40px;
+    }
+
+    .auth-container {
+        width: 100%;
+        max-width: 420px;   /* Keep large enough */
+        padding: 32px;
+        border-radius: 0;   /* Smooth on mobile */
+        box-shadow: none;   /* Cleaner on phones */
+        border-left: none;
+        border-right: none;
+    }
+
+    .auth-title {
+        font-size: 30px;
+    }
+
+    .auth-input {
+        font-size: 17px;
+        padding: 14px;
+    }
+
+    .auth-button {
+        font-size: 17px;
+        padding: 14px;
+    }
+
+    .auth-small-text {
+        font-size: 15px;
+    }
+}
+
+/* For very small phones (iPhone SE, small Android) */
+@media (max-width: 390px) {
+
+    .auth-container {
+        padding: 28px;
+        max-width: 100%;
+    }
+
+    .auth-title {
+        font-size: 26px;
+    }
+
+    .auth-input {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .auth-button {
+        font-size: 16px;
+        padding: 12px;
+    }
+}
+
+/* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #152111;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2c3829;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #41533c;
+        }
+
+        /* Subtle grid background pattern */
+        .bg-grid-pattern {
+            background-image: linear-gradient(rgba(73, 230, 25, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(73, 230, 25, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }

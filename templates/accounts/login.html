@@ -1,0 +1,105 @@
+{% extends "accounts/base_auth.html" %}
+
+{% block content %}
+
+<div class="min-h-screen flex items-center justify-center bg-background-dark px-4">
+
+    <div class="w-full max-w-[480px] bg-[#1e261c] border border-[#2c3829] rounded-xl shadow-2xl overflow-hidden">
+
+        <!-- Header -->
+        <div class="px-8 pt-10 pb-6 text-center">
+            <div class="mx-auto bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-primary">
+                <span class="material-symbols-outlined text-[32px]">security</span>
+            </div>
+
+            <h1 class="text-white text-3xl font-bold mb-2">
+                Secure Access
+            </h1>
+
+            <p class="text-[#a4b89d] text-sm">
+                Please enter your credentials to access the dashboard.
+            </p>
+        </div>
+
+        <!-- Django Messages -->
+        {% if messages %}
+        <div class="px-8">
+            {% for message in messages %}
+            <div class="mb-4 p-3 rounded-lg bg-red-500/10 text-red-400 text-sm">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- FORM -->
+        <form method="POST" class="px-8 pb-10 flex flex-col gap-6">
+            {% csrf_token %}
+
+            <!-- Fingerprint -->
+            <input type="hidden" name="fingerprint" id="fp_field">
+
+            <!-- Username -->
+            <label class="flex flex-col gap-2">
+                <span class="text-sm font-medium text-white">Username</span>
+                <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#5e7655]">
+                        <span class="material-symbols-outlined text-[20px]">person</span>
+                    </span>
+                    <input
+                        type="text"
+                        name="username"
+                        required
+                        class="w-full h-12 pl-12 pr-4 rounded-lg bg-[#131811] border border-[#41533c] text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        placeholder="admin">
+                </div>
+            </label>
+
+            <!-- Password -->
+            <label class="flex flex-col gap-2">
+                <span class="text-sm font-medium text-white">Password</span>
+                <div class="relative">
+                    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-[#5e7655]">
+                        <span class="material-symbols-outlined text-[20px]">lock</span>
+                    </span>
+                    <input
+                        type="password"
+                        name="password"
+                        required
+                        class="w-full h-12 pl-12 pr-4 rounded-lg bg-[#131811] border border-[#41533c] text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                        placeholder="••••••••">
+                </div>
+            </label>
+
+            <!-- Submit -->
+            <button
+                type="submit"
+                class="w-full h-12 rounded-lg bg-primary text-[#131811] font-bold tracking-wide hover:bg-[#3dd115] transition shadow-[0_0_20px_rgba(73,230,25,0.4)]">
+                Log In
+            </button>
+
+            <!-- Register -->
+            <p class="text-center text-sm text-[#a4b89d]">
+                Don’t have an account?
+                <a href="/accounts/register/" class="text-primary font-bold hover:underline">
+                    Register
+                </a>
+            </p>
+        </form>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    let fp = localStorage.getItem("device_fp");
+    if (!fp) {
+        fp = crypto.randomUUID();
+        localStorage.setItem("device_fp", fp);
+    }
+    document.getElementById("fp_field").value = fp;
+});
+</script>
+{% endblock %}

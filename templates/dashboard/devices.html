@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="max-w-[1000px] mx-auto flex flex-col gap-10">
+
+  <!-- ================= PAGE HEADER ================= -->
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-3xl md:text-4xl font-black tracking-tight">Trusted Devices</h1>
+      <p class="text-white/50 text-sm mt-1">Manage devices that can access your account</p>
+    </div>
+  </div>
+
+  <!-- ================= CARD VIEW (PRIMARY) ================= -->
+  <div class="flex flex-col gap-4">
+
+    {% for device in devices %}
+
+    <div class="group bg-white dark:bg-surface-dark/40
+                hover:bg-white dark:hover:bg-surface-dark
+                rounded-xl p-5 border border-transparent
+                dark:border-surface-border hover:border-gray-200
+                dark:hover:border-gray-600 transition-all">
+
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+
+        <!-- LEFT INFO -->
+        <div class="flex items-start gap-4">
+          <div class="size-12 rounded-full
+                      bg-gray-100 dark:bg-surface-border
+                      flex items-center justify-center shrink-0">
+
+            {% if device.is_current %}
+              <span class="material-symbols-outlined text-primary">laptop_mac</span>
+            {% elif device.is_trusted %}
+              <span class="material-symbols-outlined text-primary">devices</span>
+            {% else %}
+              <span class="material-symbols-outlined text-yellow-500">warning</span>
+            {% endif %}
+          </div>
+
+          <div class="flex flex-col">
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-lg">
+                {{ device.device_name|default:"Unknown Device" }}
+              </h3>
+
+              {% if device.is_current %}
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold
+                             bg-gray-200 dark:bg-surface-border">
+                  YOU
+                </span>
+              {% elif not device.is_trusted %}
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold
+                             bg-yellow-500/20 text-yellow-600
+                             border border-yellow-500/30">
+                  UNVERIFIED
+                </span>
+              {% endif %}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-3 text-sm text-text-secondary mt-1">
+
+              <span>
+                {{ device.os_name|default:"Unknown OS" }}
+                {{ device.os_version }}
+              </span>
+
+              <span class="w-1 h-1 rounded-full bg-gray-500"></span>
+
+              <span>
+                {{ device.browser_name|default:"Unknown Browser" }}
+                {{ device.browser_version }}
+              </span>
+
+              <span class="w-1 h-1 rounded-full bg-gray-500"></span>
+
+              <span class="font-mono text-xs">
+                {{ device.ip_address }}
+              </span>
+
+            </div>
+
+            <div class="flex items-center gap-4 mt-3 text-xs text-text-secondary">
+              <div>
+                <span class="block uppercase text-[10px] font-bold opacity-60">
+                  First Seen
+                </span>
+                {{ device.first_seen_at }}
+              </div>
+
+              <div class="w-px h-6 bg-gray-200 dark:bg-surface-border"></div>
+
+              <div>
+                <span class="block uppercase text-[10px] font-bold opacity-60">
+                  Last Active
+                </span>
+
+                {% if device.is_current %}
+                  <span class="text-primary font-bold">Active Now</span>
+                {% else %}
+                  {{ device.last_seen_at }}
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="flex items-center gap-3 md:self-center self-end">
+
+          {% if device.is_trusted %}
+            <span class="hidden group-hover:flex items-center gap-1 text-primary text-sm font-medium">
+              <span class="material-symbols-outlined text-[18px]">verified</span>
+              Trusted
+            </span>
+          {% endif %}
+
+          {% if not device.is_trusted %}
+            <a href="{% url 'trust_device' device.id %}"
+               class="flex items-center justify-center gap-2 h-10 px-5 rounded-lg bg-primary text-background-dark text-sm font-bold hover:bg-[#3cd610] transition-colors shadow-[0_0_15px_rgba(73,230,25,0.2)]">
+              Trust
+            </a>
+          {% endif %}
+
+          <a href="{% url 'remove_device' device.id %}"
+             class="size-9 flex items-center justify-center rounded-full
+                    border border-gray-200 dark:border-surface-border
+                    text-text-secondary hover:bg-red-500/10
+                    hover:text-red-500 transition"
+             title="Remove device">
+            <span class="material-symbols-outlined text-[18px]">delete</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% empty %}
+      <p class="text-text-secondary text-center py-12">
+        No devices detected yet.
+      </p>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% endblock %}

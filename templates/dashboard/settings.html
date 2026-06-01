@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="text-3xl font-black text-white tracking-tight">Security Setting</h2>
+
+<div class="mb-4"></div>
+
+
+<div class="cyber-settings">
+
+    <a href="{% url 'password_change' %}" class="flex items-center justify-center gap-2 h-10 px-5 rounded-lg bg-primary text-background-dark text-sm font-bold hover:bg-[#3cd610] transition-colors shadow-[0_0_15px_rgba(73,230,25,0.2)]">
+        Change Password
+    </a>
+
+
+{#    <a class="cyber-setting-item disabled-item">#}
+{#        Two-Factor Authentication (Future Feature)#}
+{#    </a>#}
+
+</div>
+
+{% endblock %}

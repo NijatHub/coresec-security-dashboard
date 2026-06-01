@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="text-3xl font-black text-white tracking-tight">Security Alerts</h2>
+
+<div class="mb-4"></div>
+
+
+{% if alerts %}
+<div class="rounded-xl border border-border-dark bg-surface-dark overflow-hidden">
+    <table class="w-full table-fixed text-sm">
+        <thead class="bg-background-dark text-white/60">
+            <tr>
+                <th class="p-4 text-left w-1/5">Alert Type</th>
+                <th class="p-4 text-left w-2/5">Message</th>
+                <th class="p-4 text-left w-1/5">Created At</th>
+                <th class="p-4 text-center w-1/5">Status</th>
+            </tr>
+        </thead>
+
+        <tbody class="divide-y divide-border-dark">
+            {% for alert in alerts %}
+            <tr class="hover:bg-white/5 transition">
+                <td class="p-4 font-semibold">
+                    {{ alert.alert_type }}
+                </td>
+
+                <td class="p-4 text-white/70">
+                    {{ alert.message }}
+                </td>
+
+                <td class="p-4 text-white/50 whitespace-nowrap">
+                    {{ alert.created_at|date:"M d, Y · H:i" }}
+                </td>
+
+                <td class="p-4 text-center">
+                    {% if alert.is_resolved %}
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full
+                                     bg-green-500/10 text-green-400 text-xs font-bold">
+                            ✔ Resolved
+                        </span>
+                    {% else %}
+                        <form method="POST"
+                              action="{% url 'resolve_alert' alert.id %}">
+                            {% csrf_token %}
+                            <button
+                                type="submit"
+                                class="px-3 py-1 rounded-full bg-primary/10
+                                       border border-primary/20 text-primary
+                                       text-xs font-bold hover:bg-primary
+                                       hover:text-background-dark transition">
+                                Resolve
+                            </button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% else %}
+<p>No alerts available.</p>
+{% endif %}
+
+{% endblock %}

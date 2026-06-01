@@ -1,0 +1,221 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <title>CoreSec</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700" rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#49e619",
+                        "background-dark": "#152111",
+                        "surface-dark": "#1c2b18",
+                        "border-dark": "#2c3829",
+                    },
+                    fontFamily: {
+                        display: ["Manrope", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background-dark text-white font-display overflow-hidden">
+
+<div class="flex h-screen w-full">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="hidden lg:flex w-72 flex-col bg-[#0f1a0c] border-r border-border-dark">
+
+        <!-- TOP: Brand -->
+        <div class="px-6 py-5 border-b border-border-dark">
+            <div class="flex items-center gap-3">
+                <div class="size-10 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined">shield</span>
+                </div>
+                <div class="overflow-hidden leading-tight">
+                    <p class="text-sm font-semibold text-white truncate">
+                        {{ user.username }}
+                    </p>
+                    <div class="mt-1 inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full
+                                bg-primary/10 text-primary text-[11px] font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                        Authenticated
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION -->
+        <nav class="flex-1 px-4 py-6 flex flex-col gap-1 text-sm">
+
+            <!-- Dashboard -->
+            <a href="{% url 'dashboard' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all
+               {% if request.path == '/dashboard/' %}
+                   bg-primary/20 text-primary
+               {% else %}
+                   text-white/70 hover:bg-white/5
+               {% endif %}">
+                <span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+
+            <!-- Fingerprints -->
+            <a href="{% url 'fingerprint_list' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all
+               {% if 'fingerprints' in request.path %}
+                   bg-primary/20 text-primary
+               {% else %}
+                   text-white/70 hover:bg-white/5
+               {% endif %}">
+                <span class="material-symbols-outlined">fingerprint</span>
+                Fingerprints
+            </a>
+
+            <!-- Alerts -->
+            <a href="{% url 'alert_list' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all
+               {% if 'alerts' in request.path %}
+                   bg-primary/20 text-primary
+               {% else %}
+                   text-white/70 hover:bg-white/5
+               {% endif %}">
+                <span class="material-symbols-outlined">notifications</span>
+                Alerts
+            </a>
+
+            <a href="{% url 'device_list' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all
+               {% if 'devices' in request.path %}
+                   bg-primary/20 text-primary
+               {% else %}
+                   text-white/70 hover:bg-white/5
+               {% endif %}">
+                <span class="material-symbols-outlined ">devices</span>
+                Trusted Devices
+            </a>
+
+            <a href="{% url 'admin_panel' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all
+               {% if 'admin_panel' in request.path %}
+                   bg-primary/20 text-primary
+               {% else %}
+                   text-white/70 hover:bg-white/5
+               {% endif %}">
+                <span class="material-symbols-outlined ">analytics</span>
+                Analytics
+            </a>
+
+            <!-- Settings -->
+            <a href="{% url 'settings' %}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl transition-all
+               {% if 'settings' in request.path %}
+                   bg-primary/20 text-primary
+               {% else %}
+                   text-white/70 hover:bg-white/5
+               {% endif %}">
+                <span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+        </nav>
+
+        <!-- BOTTOM ACTIONS -->
+        <div class="px-4 py-4 border-t border-border-dark flex flex-col gap-1 text-sm">
+
+            <a href="#"
+               class="flex items-center gap-3 px-4 py-2 rounded-xl text-white/60 hover:bg-white/5">
+                <span class="material-symbols-outlined">help</span>
+                Support
+            </a>
+
+            <a href="{% url 'logout' %}"
+               class="flex items-center gap-3 px-4 py-2 rounded-xl text-red-400 hover:bg-red-500/10">
+                <span class="material-symbols-outlined">logout</span>
+                Log Out
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+    <div class="flex flex-1 flex-col overflow-hidden">
+
+        <!-- Topbar -->
+{#        <header class="sticky top-0 z-10 flex items-center justify-between px-6 py-4 border-b border-border-dark bg-background-dark/95 backdrop-blur">#}
+{#            <h2 class="text-lg font-bold"></h2>#}
+{##}
+{#            <div class="flex items-center gap-4">#}
+{#            </div>#}
+{#        </header>#}
+
+        <!-- ================= CONTENT BLOCK ================= -->
+        <main class="flex-1 overflow-y-auto p-6">
+            {% block content %}{% endblock %}
+        </main>
+
+    </div>
+</div>
+
+<script>
+(async () => {
+    try {
+        // 1️⃣ Generate a simple stable fingerprint
+        const fp = await crypto.subtle.digest(
+            "SHA-256",
+            new TextEncoder().encode(
+                navigator.userAgent +
+                screen.width +
+                screen.height +
+                navigator.language +
+                Intl.DateTimeFormat().resolvedOptions().timeZone
+            )
+        );
+
+        const fingerprint = Array.from(new Uint8Array(fp))
+            .map(b => b.toString(16).padStart(2, "0"))
+            .join("");
+
+        // 2️⃣ Send to backend
+        await fetch("{% url 'collect_fingerprint' %}", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "X-CSRFToken": "{{ csrf_token }}"
+            },
+            body: JSON.stringify({
+                fingerprint: fingerprint,
+                user_agent: navigator.userAgent,
+                timezone: Intl.DateTimeFormat().resolvedOptions().timeZone
+            })
+        });
+
+    } catch (e) {
+        console.error("Fingerprint error:", e);
+    }
+})();
+</script>
+
+
+</body>
+</html>

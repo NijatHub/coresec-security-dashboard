@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex items-center justify-between mb-6">
+    <a href="{% url 'dashboard' %}"
+       class="flex items-center justify-center gap-2 h-10 px-5 rounded-lg bg-primary text-background-dark text-sm font-bold hover:bg-[#3cd610] transition-colors shadow-[0_0_15px_rgba(73,230,25,0.2)]">
+        <span class="material-symbols-outlined text-sm">arrow_back</span>
+        Back to Dashboard
+    </a>
+
+    <div class="flex gap-3">
+        <a href="{% url 'export_fingerprints_csv' %}"
+           class="flex items-center justify-center gap-2 h-10 px-5 rounded-lg bg-primary text-background-dark text-sm font-bold hover:bg-[#3cd610] transition-colors shadow-[0_0_15px_rgba(73,230,25,0.2)]">
+            <span class="material-symbols-outlined text-[20px]">download</span>
+            Export CSV
+        </a>
+    </div>
+</div>
+
+
+<h2 class="text-3xl font-black text-white tracking-tight">Full Login History</h2>
+
+<div class="mb-4">
+
+</div>
+
+
+<div class="rounded-2xl bg-surface-dark border border-border-dark overflow-hidden">
+    <table class="w-full text-left text-sm">
+        <thead class="bg-background-dark text-white/50">
+            <tr>
+                <th class="p-4">User</th>
+                <th class="p-4">Timestamp</th>
+                <th class="p-4">IP Address</th>
+                <th class="p-4">User Agent</th>
+                <th class="p-4">Status</th>
+            </tr>
+        </thead>
+
+        <tbody class="divide-y divide-border-dark">
+            {% for event in events %}
+            <tr class="hover:bg-white/5 transition">
+                <!-- USER -->
+                <td class="p-4 font-semibold text-white">
+                    {{ event.user.username|default:"Unknown" }}
+                </td>
+
+                <!-- TIME -->
+                <td class="p-4 text-white/70">
+                    {{ event.timestamp|date:"M d, Y H:i" }}
+                </td>
+
+                <!-- IP -->
+                <td class="p-4 font-mono text-xs text-white/70">
+                    {{ event.ip_address }}
+                </td>
+
+                <!-- USER AGENT (Expandable) -->
+                <td class="p-4 max-w-[420px]">
+                    <button
+                        onclick="toggleUA('{{ forloop.counter }}')"
+                        class="text-left text-xs text-white/70 hover:text-primary transition">
+                        <span id="ua-short-{{ forloop.counter }}">
+                            {{ event.user_agent|truncatechars:80 }}
+                        </span>
+                        <span id="ua-full-{{ forloop.counter }}"
+                              class="hidden break-all">
+                            {{ event.user_agent }}
+                        </span>
+                        <span class="text-primary ml-1">(view)</span>
+                    </button>
+                </td>
+
+                <!-- STATUS -->
+                <td class="p-4">
+                    {% if event.was_successful %}
+                        <span class="px-3 py-1 rounded-full text-xs font-bold
+                                     bg-green-500/10 text-green-400 border border-green-500/20">
+                            ● Success
+                        </span>
+                    {% else %}
+                        <span class="px-3 py-1 rounded-full text-xs font-bold
+                                     bg-red-500/10 text-red-400 border border-red-500/20">
+                            ● Failed
+                        </span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script>
+function toggleUA(id) {
+    const shortEl = document.getElementById(`ua-short-${id}`);
+    const fullEl  = document.getElementById(`ua-full-${id}`);
+
+    shortEl.classList.toggle("hidden");
+    fullEl.classList.toggle("hidden");
+}
+</script>
+
+{% endblock %}
+
+

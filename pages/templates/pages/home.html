@@ -1,0 +1,375 @@
+{% load static %}
+
+
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>CoreSec - Security Monitoring Platform</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&amp;family=Noto+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#49e619",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#152111",
+                        "surface-dark": "#1e261c",
+                        "surface-border": "#2c3829",
+                        "text-secondary": "#a4b89d"
+                    },
+                    fontFamily: {
+                        "display": ["Manrope", "Noto Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111418] dark:text-white transition-colors duration-200">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navbar -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e5e8eb] dark:border-b-surface-border bg-background-light/95 dark:bg-background-dark/95 backdrop-blur px-10 py-3">
+<div class="flex items-center gap-4 text-[#111418] dark:text-white">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl">security</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">CoreSec</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+{#<a class="text-[#111418] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Features</a>#}
+{#<a class="text-[#111418] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Pricing</a>#}
+{#<a class="text-[#111418] dark:text-white text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">About</a>#}
+</div>
+<div class="flex gap-2">
+  <a href="{% url 'login' %}">
+    <button
+      class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-transparent border border-[#e5e8eb] dark:border-surface-border text-[#111418] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 text-sm font-bold leading-normal tracking-[0.015em] transition-colors">
+      <span class="truncate">Login</span>
+    </button>
+  </a>
+
+  <a href="{% url 'register' %}">
+    <button
+      class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-[#131811] hover:bg-primary/90 text-sm font-bold leading-normal tracking-[0.015em] transition-colors shadow-[0_0_15px_rgba(73,230,25,0.3)]">
+      <span class="truncate">Sign Up</span>
+    </button>
+  </a>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col items-center w-full">
+<!-- Hero Section -->
+<section class="w-full max-w-[1280px] px-4 md:px-10 py-12 md:py-20">
+<div class="@container">
+<div class="flex flex-col gap-10 lg:flex-row lg:items-center">
+<!-- Left Content -->
+<div class="flex flex-col gap-8 flex-1 lg:max-w-[600px]">
+<div class="flex flex-col gap-4 text-left">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 w-fit">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs font-bold text-primary tracking-wide uppercase">v2.0 Now Available</span>
+</div>
+<h1 class="text-[#111418] dark:text-white text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-[-0.033em]">
+                                    Complete Visibility over Your <span class="text-primary">Digital Perimeter</span>
+</h1>
+<h2 class="text-[#637588] dark:text-text-secondary text-lg font-normal leading-relaxed max-w-[540px]">
+                                    Monitor login activity, manage devices, and secure your infrastructure in real-time with our AI-driven security platform.
+                                </h2>
+</div>
+<div class="flex flex-col sm:flex-row gap-4">
+<a href="{% url 'login' %}">
+    <button
+      class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary text-[#131811] text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-all shadow-[0_0_20px_rgba(73,230,25,0.2)]">
+      <span class="truncate">Start Free Trial</span>
+    </button>
+  </a>
+{#<button class="flex min-w-[140px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-transparent border border-[#e5e8eb] dark:border-surface-border text-[#111418] dark:text-white hover:bg-black/5 dark:hover:bg-white/5 text-base font-bold leading-normal tracking-[0.015em] transition-all">#}
+{#<span class="truncate flex items-center gap-2"><span class="material-symbols-outlined text-[20px]">play_circle</span> Watch Demo</span>#}
+{#</button>#}
+</div>
+<div class="flex items-center gap-4 pt-4">
+{#<p class="text-sm text-[#637588] dark:text-text-secondary">Trusted by security teams at:</p>#}
+<div class="flex gap-4 opacity-50 grayscale hover:grayscale-0 transition-all">
+<!-- Simple SVG Placeholders for Logos -->
+{#<div class="h-6 w-20 bg-current rounded opacity-20"></div>#}
+{#<div class="h-6 w-20 bg-current rounded opacity-20"></div>#}
+{#<div class="h-6 w-20 bg-current rounded opacity-20"></div>#}
+</div>
+</div>
+</div>
+<!-- Right Image/Visual -->
+<div class="flex-1 w-full relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-blue-600 rounded-xl blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative w-full aspect-[4/3] bg-surface-dark rounded-xl overflow-hidden border border-surface-border shadow-2xl">
+<div class="w-full h-full bg-cover bg-center" data-alt="Abstract data visualization dashboard showing graphs and security metrics on a dark screen" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3ID95NvecaTgIwJnPc9I6-UGKHvgEmmOm8W8mJOVFi7Fg4lIuZYyo6VZxTQ9YHPueK0dqKKKM2e6mgQZWAaOCve9C1YuKL5lXFMCwrU9RHOtrtvwiZCi71cfN1UTqYHZVTBP3S6GzqMCtvthuCgfjznPJQ-Ojb-8JewReLJ0Ukn4O_dCdNXsLtZpcIe6PMmesrSXWaOQP3xOdV1xvosaHc-0AEA43f2FV3WoXZbUYIHfKM7q73KrgFafmE96SqNh74gejHFCaAlY');">
+<div class="absolute inset-0 bg-background-dark/30 backdrop-blur-[1px]"></div>
+<!-- Overlay UI Mockup simulation -->
+<div class="absolute inset-4 bg-background-dark/90 rounded-lg border border-surface-border p-4 flex flex-col gap-4">
+<div class="flex items-center justify-between border-b border-surface-border pb-3">
+<div class="flex items-center gap-2">
+<div class="size-3 rounded-full bg-red-500"></div>
+<div class="size-3 rounded-full bg-yellow-500"></div>
+<div class="size-3 rounded-full bg-green-500"></div>
+</div>
+<div class="text-xs text-text-secondary font-mono">dashboard_main.exe</div>
+</div>
+<div class="grid grid-cols-3 gap-4 h-full">
+<div class="bg-surface-dark rounded border border-surface-border p-3 col-span-2">
+<div class="h-2 w-24 bg-surface-border rounded mb-3"></div>
+<div class="h-32 bg-gradient-to-t from-primary/20 to-transparent w-full rounded relative overflow-hidden">
+<div class="absolute bottom-0 left-0 right-0 h-[1px] bg-primary"></div>
+<!-- Simple CSS Graph lines -->
+<div class="absolute bottom-0 left-[10%] h-[40%] w-[10%] bg-primary/30"></div>
+<div class="absolute bottom-0 left-[30%] h-[70%] w-[10%] bg-primary/30"></div>
+<div class="absolute bottom-0 left-[50%] h-[50%] w-[10%] bg-primary/30"></div>
+<div class="absolute bottom-0 left-[70%] h-[85%] w-[10%] bg-primary/30"></div>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<div class="bg-surface-dark rounded border border-surface-border p-3 flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary text-sm">shield</span>
+<span class="text-xs text-white">Status</span>
+</div>
+<span class="text-primary text-lg font-bold">Secure</span>
+</div>
+<div class="bg-surface-dark rounded border border-surface-border p-3 flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-red-400 text-sm">warning</span>
+<span class="text-xs text-white">Threats</span>
+</div>
+<span class="text-white text-lg font-bold">0 Active</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section -->
+<section class="w-full bg-[#f0f2f0] dark:bg-[#1a2119] py-16 px-4 md:px-10">
+<div class="max-w-[1280px] mx-auto flex flex-col gap-12">
+<div class="flex flex-col gap-4 text-center items-center">
+<h2 class="text-[#111418] dark:text-white text-3xl md:text-4xl font-bold leading-tight tracking-[-0.033em] max-w-[720px]">
+                            Military-Grade Protection
+                        </h2>
+<p class="text-[#637588] dark:text-text-secondary text-base font-normal leading-normal max-w-[600px]">
+                            Everything you need to secure your organization in one unified platform. Designed for modern threats.
+                        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="group flex flex-col gap-4 rounded-xl border border-[#e5e8eb] dark:border-[#41533c] bg-white dark:bg-surface-dark p-6 transition-all hover:-translate-y-1 hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(73,230,25,0.05)]">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined text-3xl">lock_person</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-[#111418] dark:text-white text-xl font-bold leading-tight">Login Activity</h3>
+<p class="text-[#637588] dark:text-text-secondary text-sm font-normal leading-relaxed">
+                                    Track every access attempt with granular logs, IP geolocation, and device fingerprinting to prevent unauthorized access.
+                                </p>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="group flex flex-col gap-4 rounded-xl border border-[#e5e8eb] dark:border-[#41533c] bg-white dark:bg-surface-dark p-6 transition-all hover:-translate-y-1 hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(73,230,25,0.05)]">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined text-3xl">phonelink_setup</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-[#111418] dark:text-white text-xl font-bold leading-tight">Device Management</h3>
+<p class="text-[#637588] dark:text-text-secondary text-sm font-normal leading-relaxed">
+                                    Remote wipe and lock capabilities for compromised hardware assets. Enforce policy compliance across all endpoints.
+                                </p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="group flex flex-col gap-4 rounded-xl border border-[#e5e8eb] dark:border-[#41533c] bg-white dark:bg-surface-dark p-6 transition-all hover:-translate-y-1 hover:shadow-lg dark:hover:shadow-[0_0_20px_rgba(73,230,25,0.05)]">
+<div class="size-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-black transition-colors">
+<span class="material-symbols-outlined text-3xl">troubleshoot</span>
+</div>
+<div class="flex flex-col gap-2">
+<h3 class="text-[#111418] dark:text-white text-xl font-bold leading-tight">Threat Detection</h3>
+<p class="text-[#637588] dark:text-text-secondary text-sm font-normal leading-relaxed">
+                                    AI-driven anomaly detection spots suspicious behavior patterns before they become breaches. Real-time alerts.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Dashboard Preview / Interactive Section -->
+<section class="w-full max-w-[1280px] px-4 md:px-10 py-16">
+<div class="flex flex-col gap-8">
+<div class="flex flex-col md:flex-row justify-between items-end gap-4 border-b border-[#e5e8eb] dark:border-surface-border pb-4">
+<h2 class="text-[#111418] dark:text-white text-2xl font-bold leading-tight tracking-[-0.015em]">
+                            Interactive Dashboard Preview
+                        </h2>
+{#<a class="text-primary hover:text-primary/80 font-medium text-sm flex items-center gap-1" href="#">#}
+{#                            View full documentation <span class="material-symbols-outlined text-sm">arrow_forward</span>#}
+{#</a>#}
+</div>
+<!-- Complex Card 1 -->
+<div class="p-0 @container">
+<div class="flex flex-col items-stretch justify-start rounded-xl overflow-hidden md:flex-row bg-white dark:bg-surface-dark border border-[#e5e8eb] dark:border-surface-border shadow-sm">
+<div class="w-full md:w-1/2 min-h-[300px] bg-cover bg-center relative group" data-alt="Close up of computer code on a screen with green syntax highlighting, representing real-time monitoring" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCZuweuz6w6EjiInkdMuHxX0xOe13KJZqWqjYOjK8VCUdonpzLVHIr90ZvSXAIsV64p1H8CxPEDtoWOFaqwI4oHV1J2D4FuxjOWhE2EwL37kLe70RKvbgx2ip6KSaa9THyUEP94LmGoWtInr4lRnGu8Jtdn_s1JLPJ40_-wzptoxukcYHZaVj3J1NnG_UGL18Cy5Pu_J-4gMNuWSIBF68Lk_Nc2Q1R8nWtnbyyCSVt0Eb3wzzkftZ-DNaodrPeOpFBEH7aGyhBWsh4');">
+<div class="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors"></div>
+<div class="absolute bottom-4 left-4 right-4">
+<div class="bg-black/80 backdrop-blur text-white p-3 rounded-lg border border-white/10 text-xs font-mono">
+<div class="flex items-center gap-2 text-green-400 mb-1">
+<span class="material-symbols-outlined text-sm">check_circle</span> System Operational
+                                        </div>
+<div class="opacity-70">Latency: 12ms | Uptime: 99.99%</div>
+</div>
+</div>
+</div>
+<div class="flex w-full md:w-1/2 grow flex-col items-start justify-center gap-4 p-8">
+<div class="p-2 bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">monitoring</span>
+</div>
+<h3 class="text-[#111418] dark:text-white text-2xl font-bold leading-tight tracking-[-0.015em]">Real-time Monitoring</h3>
+<p class="text-[#637588] dark:text-text-secondary text-base font-normal leading-relaxed">
+                                    Visualize blocked threats, active sessions, and system health instantly. Our dashboard provides a command center view of your entire digital estate, updated in milliseconds.
+                                </p>
+<div class="pt-2">
+{#  <a href="{% url 'login' %}">#}
+{#    <button#}
+{#      class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-primary text-[#131811] text-sm font-bold leading-normal hover:bg-primary/90 transition-colors">#}
+{#      <span class="truncate">View Live Demo</span>#}
+{#    </button>#}
+{#  </a>#}
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 2 -->
+<div class="bg-white dark:bg-surface-dark border border-[#e5e8eb] dark:border-surface-border rounded-xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="p-2 bg-primary/10 rounded-lg text-primary w-fit">
+<span class="material-symbols-outlined">map</span>
+</div>
+<span class="text-xs font-bold text-[#637588] dark:text-text-secondary bg-[#f0f2f0] dark:bg-black/20 px-2 py-1 rounded">GLOBAL MAP</span>
+</div>
+<h4 class="text-[#111418] dark:text-white text-lg font-bold">Geographic Access Logs</h4>
+<p class="text-[#637588] dark:text-text-secondary text-sm">Pinpoint exactly where your users are logging in from. Set geofencing rules to automatically block attempts from high-risk regions.</p>
+<div class="mt-auto pt-4 w-full h-40 rounded-lg overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-80" data-alt="Abstract world map with network connections representing global traffic" data-location="World Map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBu1-BcmN0SB4-uxiNIP_fRu-hdzmlmpr0aXNl72Mzakb_PbymMUHuNe7j8-zE2X1qiFjaYUVSJpJe8RskGcCeMBY4rJvgk1UrzjiC9IU901tb8CDj_n6wGNJyvnYTF7RreO9xSufEVL6wIgNsVUYzD_rIcwlSxle5VDZRIHk5RgBExlE3yDRW2hngh7iNXezf8KNmf5cPswLWg0TH-eN0oxjEkTZp_fc8LyWfwUP0a2HDroqVZD_8FJu_lTbr6NkfQA4KAsli3UtI"/>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white dark:bg-surface-dark border border-[#e5e8eb] dark:border-surface-border rounded-xl p-6 flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<div class="p-2 bg-primary/10 rounded-lg text-primary w-fit">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+</div>
+<span class="text-xs font-bold text-[#637588] dark:text-text-secondary bg-[#f0f2f0] dark:bg-black/20 px-2 py-1 rounded">ADMIN CONTROLS</span>
+</div>
+<h4 class="text-[#111418] dark:text-white text-lg font-bold">Role-Based Access Control</h4>
+<p class="text-[#637588] dark:text-text-secondary text-sm">Define granular permissions for every team member. Ensure least-privilege access to critical infrastructure components.</p>
+<div class="mt-auto pt-4 flex flex-col gap-2">
+<div class="flex items-center justify-between text-xs text-text-secondary p-2 bg-black/5 dark:bg-black/20 rounded">
+<span>Admin</span>
+<span class="text-primary font-mono">Full Access</span>
+</div>
+<div class="flex items-center justify-between text-xs text-text-secondary p-2 bg-black/5 dark:bg-black/20 rounded">
+<span>Analyst</span>
+<span class="text-yellow-500 font-mono">Read Only</span>
+</div>
+<div class="flex items-center justify-between text-xs text-text-secondary p-2 bg-black/5 dark:bg-black/20 rounded">
+<span>Guest</span>
+<span class="text-red-500 font-mono">Restricted</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="w-full bg-background-light dark:bg-background-dark py-20 px-4">
+<div class="max-w-[960px] mx-auto bg-surface-dark border border-surface-border rounded-2xl p-8 md:p-12 text-center relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent opacity-50"></div>
+<div class="relative z-10 flex flex-col items-center gap-6">
+<h2 class="text-white text-3xl md:text-4xl font-bold leading-tight">Ready to secure your perimeter?</h2>
+<p class="text-text-secondary text-lg max-w-[600px]">Join thousands of security professionals who trust SecuriGuard for their monitoring needs.</p>
+<div class="flex flex-col sm:flex-row gap-4 mt-4 w-full justify-center">
+<a href="{% url 'login' %}">
+    <button
+      class="flex min-w-[160px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary text-[#131811] text-base font-bold leading-normal tracking-[0.015em] hover:bg-primary/90 transition-colors shadow-lg shadow-primary/20">
+      <span class="truncate">Get Started Free</span>
+    </button>
+  </a>
+{#<button class="flex min-w-[160px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-[#2c3829] text-white text-base font-bold leading-normal tracking-[0.015em] hover:bg-[#3a4a36] transition-colors border border-surface-border">#}
+{#<span class="truncate">Contact Sales</span>#}
+{#</button>#}
+</div>
+{#<p class="text-xs text-text-secondary mt-2">No credit card required for 14-day trial.</p>#}
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-solid border-[#e5e8eb] dark:border-surface-border bg-background-light dark:bg-background-dark py-12 px-10">
+<div class="max-w-[1280px] mx-auto flex flex-col md:flex-row justify-between gap-10">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-2 text-[#111418] dark:text-white">
+<div class="size-6 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-2xl">security</span>
+</div>
+<h3 class="text-lg font-bold">CoreSec</h3>
+</div>
+<p class="text-[#637588] dark:text-text-secondary text-sm max-w-[300px]">Advanced security monitoring for the modern web. Protect what matters most.</p>
+</div>
+<div class="flex flex-wrap gap-12 md:gap-20">
+<div class="flex flex-col gap-4">
+{#<h4 class="text-[#111418] dark:text-white font-bold text-sm uppercase tracking-wider">Product</h4>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Features</a>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Integrations</a>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Pricing</a>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Changelog</a>#}
+</div>
+<div class="flex flex-col gap-4">
+{#<h4 class="text-[#111418] dark:text-white font-bold text-sm uppercase tracking-wider">Company</h4>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">About</a>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Careers</a>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Blog</a>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Contact</a>#}
+</div>
+<div class="flex flex-col gap-4">
+{#<h4 class="text-[#111418] dark:text-white font-bold text-sm uppercase tracking-wider">Legal</h4>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Privacy</a>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Terms</a>#}
+{#<a class="text-[#637588] dark:text-text-secondary text-sm hover:text-primary transition-colors" href="#">Security</a>#}
+</div>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto pt-8 mt-8 border-t border-[#e5e8eb] dark:border-surface-border flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-[#637588] dark:text-text-secondary text-sm">© 2025 CoreSec Inc. All rights reserved.</p>
+<div class="flex gap-4">
+<a class="text-[#637588] dark:text-text-secondary hover:text-white transition-colors" href="#">
+<span class="sr-only">Twitter</span>
+<!-- Simple SVG Icon Placeholder -->
+<div class="size-5 bg-current mask-icon" style="-webkit-mask-image: url('data:image/svg+xml;base64,...');"></div>
+</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

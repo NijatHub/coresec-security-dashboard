@@ -1,0 +1,283 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto flex flex-col gap-8">
+
+<!-- ================= PAGE HEADER ================= -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="text-3xl font-black text-white tracking-tight">Security Overview</h2>
+<p class="text-white/50 text-sm mt-1">Real-time monitoring and threat analysis</p>
+</div>
+<div class="flex items-center bg-surface-dark rounded-full p-1 border border-border-dark">
+
+    <!-- 7 DAYS -->
+    <a href="?range=7"
+       class="px-4 py-1.5 rounded-full text-sm font-bold transition-colors
+       {% if range == '7' %}
+           bg-primary text-background-dark shadow-sm
+       {% else %}
+           text-white/70 hover:text-white
+       {% endif %}">
+        7 Days
+    </a>
+
+    <!-- 30 DAYS -->
+    <a href="?range=30"
+       class="px-4 py-1.5 rounded-full text-sm font-bold transition-colors
+       {% if range == '30' %}
+           bg-primary text-background-dark shadow-sm
+       {% else %}
+           text-white/70 hover:text-white
+       {% endif %}">
+        30 Days
+    </a>
+
+</div>
+
+</div>
+
+
+<!-- ================= STAT CARDS ================= -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+    <div class="flex flex-col p-5 rounded-2xl bg-surface-dark border border-border-dark">
+        <p class="text-white/60 text-sm font-medium">Total Attempts</p>
+        <span class="text-3xl font-bold text-white">{{ total_logins }}</span>
+    </div>
+
+    <div class="flex flex-col p-5 rounded-2xl bg-surface-dark border border-border-dark">
+        <p class="text-white/60 text-sm font-medium">Successful Logins</p>
+        <span class="text-3xl font-bold text-white">{{ total_success }}</span>
+    </div>
+
+    <div class="flex flex-col p-5 rounded-2xl bg-surface-dark border border-border-dark">
+        <p class="text-white/60 text-sm font-medium">Failed Logins</p>
+        <span class="text-3xl font-bold text-white">{{ total_fail }}</span>
+    </div>
+
+    <div class="flex flex-col p-5 rounded-2xl bg-surface-dark border border-border-dark">
+        <p class="text-white/60 text-sm font-medium">Active Alerts</p>
+        <span class="text-3xl font-bold text-white">{{ active_alerts }}</span>
+    </div>
+
+</div>
+
+<!-- ================= CHARTS ================= -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+    <!-- LINE CHART -->
+    <div class="lg:col-span-2 flex flex-col rounded-2xl bg-surface-dark border border-border-dark p-6">
+        <h3 class="text-lg font-bold text-white mb-4">
+            Login Traffic Volume
+        </h3>
+
+        <div class="relative w-full h-[260px]">
+            <canvas id="loginLineChart"></canvas>
+        </div>
+    </div>
+
+    <!-- PIE CHART -->
+    <div class="flex flex-col rounded-2xl bg-surface-dark border border-border-dark p-6">
+        <h3 class="text-lg font-bold text-white mb-4">
+            Success vs Failed
+        </h3>
+
+        <div class="relative w-full h-[220px]">
+            <canvas id="loginPieChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<!-- ================= RECENT ALERTS ================= -->
+<div class="flex flex-col rounded-2xl bg-surface-dark border border-border-dark p-6">
+    <h3 class="text-lg font-bold text-white mb-4">Recent Alerts</h3>
+
+    <div class="flex flex-col gap-3">
+        {% for alert in alerts %}
+        <div class="flex items-center justify-between p-4 rounded-xl border border-border-dark bg-surface-dark/60 hover:bg-surface-dark transition">
+
+            <!-- LEFT: Alert text -->
+            <div class="flex items-start gap-3">
+                <div class="mt-1 text-red-400">
+                    <span class="material-symbols-outlined">warning</span>
+                </div>
+
+                <div>
+                    <p class="text-white font-semibold">
+                        {{ alert.message }}
+                    </p>
+                    <p class="text-white/50 text-xs mt-1">
+                        {{ alert.created_at|date:"M d, Y, g:i a" }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- RIGHT: Actions -->
+            <div class="flex items-center gap-2">
+                <form method="POST"
+                      action="{% url 'resolve_alert' alert.id %}"
+                      class="inline">
+                    {% csrf_token %}
+                    <button
+                        type="submit"
+                        class="px-3 py-1 text-xs font-semibold rounded-full
+                               bg-primary/10 text-primary hover:bg-primary/20 transition">
+                        Resolve
+                    </button>
+                </form>
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+<!-- ================= LOGIN ACTIVITY TABLE ================= -->
+
+<div class="rounded-2xl bg-surface-dark border border-border-dark overflow-hidden">
+
+    <!-- Header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-border-dark">
+        <h3 class="text-lg font-bold text-white">
+            Recent Login Activity
+        </h3>
+
+        <div class="flex items-center gap-2">
+
+        </div>
+    </div>
+
+    <!-- Table -->
+    <table class="w-full text-left text-sm">
+        <thead class="bg-background-dark text-white/50">
+            <tr>
+                <th class="p-4">User</th>
+                <th class="p-4">Timestamp</th>
+                <th class="p-4">IP Address</th>
+                <th class="p-4">Status</th>
+            </tr>
+        </thead>
+
+        <tbody class="divide-y divide-border-dark">
+            {% for event in recent_events %}
+            <tr class="hover:bg-white/5 transition">
+                <td class="p-4">
+                    <div class="flex flex-col">
+                        <span class="font-semibold text-white">
+                            {{ event.user.username|default:"Unknown User" }}
+                        </span>
+                        {% if not event.user %}
+                        <span class="text-xs text-white/40">
+                            Attempted: {{ event.attempted_username|default:"admin" }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </td>
+
+                <td class="p-4 text-white/70">
+                    {{ event.timestamp|date:"M d, Y h:i A" }}
+                </td>
+
+                <td class="p-4 font-mono text-xs text-white/70">
+                    {{ event.ip_address }}
+                </td>
+
+                <td class="p-4">
+                    {% if event.was_successful %}
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                            ● Success
+                        </span>
+                    {% else %}
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-400 border border-red-500/20">
+                            ● Failed
+                        </span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" class="p-6 text-center text-white/50">
+                    No login activity yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Footer -->
+    <div class="px-6 py-4 text-center border-t border-border-dark">
+        <a href="{% url 'login_history' %}"
+           class="text-sm font-semibold text-primary hover:underline">
+            View All History
+        </a>
+    </div>
+</div>
+
+<!-- ================= CHART.JS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const labels = {{ labels|safe }};
+    const successData = {{ success_counts|safe }};
+    const failData = {{ fail_counts|safe }};
+
+    // LINE CHART
+    new Chart(document.getElementById("loginLineChart"), {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Successful",
+                    data: successData,
+                    borderColor: "#49e619",
+                    backgroundColor: "rgba(73,230,25,0.15)",
+                    tension: 0.4,
+                    fill: true
+                },
+                {
+                    label: "Failed",
+                    data: failData,
+                    borderColor: "#ef4444",
+                    backgroundColor: "rgba(239,68,68,0.15)",
+                    tension: 0.4,
+                    fill: true
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { labels: { color: "#d1d5db" } }
+            },
+            scales: {
+                x: { ticks: { color: "#9ca3af" } },
+                y: { ticks: { color: "#9ca3af" } }
+            }
+        }
+    });
+
+    // PIE CHART
+    new Chart(document.getElementById("loginPieChart"), {
+        type: "pie",
+        data: {
+            labels: ["Success", "Failed"],
+            datasets: [{
+                data: [{{ total_success }}, {{ total_fail }}],
+                backgroundColor: ["#49e619", "#ef4444"]
+            }]
+        },
+        options: {
+            plugins: {
+                legend: { labels: { color: "#d1d5db" } }
+            }
+        }
+    });
+</script>
+
+{% endblock %}

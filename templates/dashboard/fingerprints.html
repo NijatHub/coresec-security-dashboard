@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+
+<!-- Main Content -->
+<div class="flex-1 flex flex-col h-full relative overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Scrollable Area -->
+<div class="flex-1 overflow-y-auto overflow-x-hidden">
+<div class="max-w-[1400px] mx-auto p-4 md:p-8 flex flex-col gap-6">
+
+
+<!-- Header & Main Actions -->
+<div class="flex flex-wrap justify-between items-end gap-4">
+<div class="flex flex-col gap-2 max-w-2xl">
+<h2 class="text-white text-3xl md:text-4xl font-extrabold leading-tight tracking-tight">Device Fingerprint Data</h2>
+<p class="text-white/50 text-sm mt-1">Monitor and analyze real-time device access logs, VPN usage, and security fingerprints.</p>
+</div>
+    <a href="{% url 'export_fingerprints_csv' %}"
+       class="flex items-center justify-center gap-2 h-10 px-5 rounded-lg bg-primary text-background-dark text-sm font-bold hover:bg-[#3cd610] transition-colors shadow-[0_0_15px_rgba(73,230,25,0.2)]">
+        <span class="material-symbols-outlined text-[20px]">download</span>
+        Export CSV
+    </a>
+
+</div>
+<!-- Controls: Search & Filter -->
+<div class="flex flex-col md:flex-row gap-4 justify-between items-start md:items-center bg-surface-dark/50 p-1 rounded-xl">
+<!-- Search -->
+<!-- Search -->
+<form method="get" class="relative w-full md:max-w-md h-12">
+    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+        <span class="material-symbols-outlined text-text-secondary">search</span>
+    </div>
+
+    <input
+        type="text"
+        name="q"
+        value="{{ request.GET.q }}"
+        placeholder="Search by IP, User ID, or Location"
+        class="block w-full h-full pl-10 pr-3 py-2 border border-border-dark rounded-lg bg-[#131811] text-white placeholder-text-secondary focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary sm:text-sm">
+</form>
+
+<!-- Filters -->
+<div class="flex gap-2 overflow-x-auto pb-2 md:pb-0 w-full md:w-auto scrollbar-hide">
+<a href="?q={{ request.GET.q }}&vpn={% if request.GET.vpn == '1' %}0{% else %}1{% endif %}"
+   class="flex h-9 shrink-0 items-center justify-center gap-x-2 rounded-lg
+   {% if request.GET.vpn == '1' %}
+       bg-primary/10 border border-primary/30 text-primary
+   {% else %}
+       bg-[#2c3829] hover:bg-[#3a4a36] text-white
+   {% endif %}
+   px-4 transition-colors">
+    <p class="text-xs font-semibold uppercase tracking-wide">VPN Detected</p>
+</a>
+
+</div>
+</div>
+
+<!-- Table -->
+<div class="rounded-xl border border-border-dark bg-background-dark overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-left">
+            <thead>
+                <tr class="bg-surface-dark border-b border-border-dark text-xs uppercase tracking-wider text-text-secondary">
+                <th class="p-4 font-semibold w-48">Timestamp</th>
+                <th class="p-4 font-semibold w-40">IP Address</th>
+                <th class="p-4 font-semibold">Location</th>
+                <th class="p-4 font-semibold">ISP / ASN</th>
+                <th class="p-4 font-semibold">VPN Status</th>
+                <th class="p-4 font-semibold">Browser / OS</th>
+                <th class="p-4 font-semibold text-right">Action</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-border-dark text-sm">
+                {% for fp in fingerprints %}
+                <tr class="hover:bg-surface-dark/50 transition">
+                    <td class="p-4 font-mono text-white/60">{{ fp.last_seen }}</td>
+
+                    <td class="p-4 font-mono font-semibold">{{ fp.ip }}</td>
+
+                    <td class="p-4">
+                        {{ fp.city|default:"Unknown" }}, {{ fp.country|default:"Unknown" }}
+                    </td>
+
+                    <td class="p-4 text-white/60">
+                        {{ fp.isp|default:"Unknown" }}
+                        <span class="ml-1 px-2 py-0.5 bg-border-dark rounded text-xs">
+                            {{ fp.asn|default:"N/A" }}
+                        </span>
+                    </td>
+
+                    <td class="p-4">
+                        {% if fp.is_vpn %}
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-500/10 text-red-400 border border-red-500/20">
+                                VPN
+                            </span>
+                        {% else %}
+                            <span class="px-3 py-1 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+                                Clean
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td class="p-4 text-white/60">
+                        {{ fp.browser|default:"Unknown" }} / {{ fp.os|default:"Unknown" }}
+                    </td>
+
+                    <td class="p-4 text-right">
+                        <button
+                            onclick="toggleDetails('{{ fp.id }}')"
+                            class="p-2 rounded-lg hover:bg-border-dark">
+                            <span class="material-symbols-outlined">visibility</span>
+                        </button>
+                    </td>
+                </tr>
+
+                <!-- Details -->
+                <tr id="details-{{ fp.id }}" class="hidden">
+                    <td colspan="7" class="p-4 bg-surface-dark text-xs text-primary">
+                        <pre class="whitespace-pre-wrap">{{ fp.raw|safe }}</pre>
+                    </td>
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="7" class="p-6 text-center text-white/50">
+                        No fingerprint data collected yet.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+function toggleDetails(id) {
+    const row = document.getElementById("details-" + id);
+    row.classList.toggle("hidden");
+}
+</script>
+
+{% endblock %}
